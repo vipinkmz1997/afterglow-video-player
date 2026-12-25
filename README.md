@@ -5,7 +5,7 @@ A video and music player for Windows that takes its colour from whatever you are
 ![Afterglow](docs/media/share.jpg)
 
 - **[See the page](https://vipinkmz1997.github.io/afterglow-video-player/)**
-- **[Download the newest installer](https://github.com/vipinkmz1997/afterglow-video-player/releases/latest/download/Afterglow-Setup.exe)** for 64-bit Windows 10 and 11
+- **[Download the newest installer](https://github.com/vipinkmz1997/afterglow-video-player/raw/installer/Afterglow-Setup.exe)** for 64-bit Windows 10 and 11
 
 Windows may say it protected your PC, because the installer isn't signed. Choose **More info**, then **Run anyway**.
 
@@ -21,10 +21,10 @@ Building needs Linux with mingw-w64, nsis and Python 3.12, plus these unpacked u
 
 ## Publishing a new version
 
-1. Create a GitHub release tagged with the version, such as `v1.2.0`, and mark it as the latest.
-2. Attach the installer, named exactly `Afterglow-Setup.exe`.
+1. Build the installer and commit the source it was built from to `main`.
+2. Run `tools/publish.sh build/Afterglow-Setup.exe 1.2.0`.
 
-The download page needs no edit. Its button links to the latest release's `Afterglow-Setup.exe`, and it reads the version number and size from GitHub.
+That replaces the installer on the `installer` branch. The download page needs no edit: its button always points there, and it reads the version number and size from the same place.
 
 ## Licence
 

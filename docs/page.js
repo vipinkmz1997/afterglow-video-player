@@ -1,5 +1,4 @@
 "use strict";
-const REPO = "vipinkmz1997/afterglow-video-player";
 const $ = (id) => document.getElementById(id);
 const film = $("film"), line = $("timeline"), peek = $("peek");
 const LENGTH = 40;
@@ -90,11 +89,7 @@ $("sound").addEventListener("click", () => { film.muted = !film.muted; if (!film
 showPlay(); showSound(); draw(); light();
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) film.play().catch(() => {});
 
-// ---- Newest version: the plain link already follows the latest release. This adds the
-// version and size, and copes with a release whose installer has a different file name.
-fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then((r) => r.ok ? r.json() : null).then((r) => {
-  const exe = r && r.assets.find((a) => a.name.toLowerCase().endsWith(".exe"));
-  if (!exe) return;
-  for (const a of document.querySelectorAll("[data-download]")) a.href = exe.browser_download_url;
-  $("version").textContent = `Version ${r.tag_name.replace(/^v/, "")}, ${Math.round(exe.size / 1e6)} MB`;
+// ---- Newest version: the button always points at the current installer. This only adds its number and size.
+fetch("https://raw.githubusercontent.com/vipinkmz1997/afterglow-video-player/installer/version.json").then((r) => r.ok ? r.json() : null).then((v) => {
+  if (v) $("version").textContent = `Version ${v.version}, ${Math.round(v.size / 1e6)} MB`;
 }).catch(() => {});
